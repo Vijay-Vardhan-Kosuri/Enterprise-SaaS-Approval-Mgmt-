@@ -1,0 +1,14 @@
+{
+  "name": "enterprise-approval-console",
+  "version": "1.0.0",
+  "type": "module",
+  "private": true,
+  "description": "A zero-dependency approval management UI for enterprise SaaS teams.",
+  "scripts": {
+    "generate": "node scripts/generate-enterprise-catalog.mjs",
+    "check": "node scripts/check-project.mjs",
+    "test": "node --test --experimental-test-coverage",
+    "start": "node scripts/serve.mjs",
+    "package": "powershell -NoProfile -ExecutionPolicy Bypass -File scripts/package.ps1"
+  }
+}

@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#101828" />
+    <title>AcmeFlow — Approval Management</title>
+    <link rel="stylesheet" href="src/styles.css" />
+  </head>
+  <body>
+    <div class="app-shell">
+      <aside class="sidebar" aria-label="Primary navigation">
+        <a class="brand" href="#overview" aria-label="AcmeFlow home"><span class="brand-mark">A</span><span>AcmeFlow</span></a>
+        <nav class="nav-list">
+          <a href="#overview" class="nav-item"><span>▦</span>Overview</a>
+          <a href="#approvals" class="nav-item active"><span>✓</span>Approvals <b id="pendingBadge">12</b></a>
+          <a href="#workflows" class="nav-item"><span>◇</span>Workflows</a>
+          <a href="#audit" class="nav-item"><span>◷</span>Audit log</a>
+          <a href="#reports" class="nav-item"><span>▥</span>Reports</a>
+        </nav>
+        <div class="sidebar-bottom"><a href="#settings" class="nav-item"><span>⚙</span>Settings</a><div class="workspace"><span class="avatar">ML</span><span><strong>Maya Lin</strong><small>Northstar Inc.</small></span><span>⌄</span></div></div>
+      </aside>
+      <main class="main-content">
+        <header class="topbar"><button id="menuButton" class="icon-button mobile-only" aria-label="Open navigation">☰</button><div class="crumbs"><span>Approvals</span><span>/</span><strong>All requests</strong></div><div class="top-actions"><button id="searchButton" class="search-trigger" aria-label="Search approvals"><span>⌕</span><span>Search</span><kbd>⌘ K</kbd></button><button class="icon-button" aria-label="Notifications">♢<i></i></button><button class="avatar" aria-label="User profile">ML</button></div></header>
+        <section class="page-header"><div><p class="eyebrow">Approval management</p><h1>All requests</h1><p class="subtext">Review and manage requests across your organization.</p></div><button id="newRequest" class="primary-button">＋ New request</button></section>
+        <section class="metrics" aria-label="Approval statistics"><article><span class="metric-icon amber">◷</span><div><small>Pending your review</small><strong id="metricPending">12</strong><em class="up">↑ 18% <span>vs. last month</span></em></div></article><article><span class="metric-icon blue">✓</span><div><small>Approved this month</small><strong>248</strong><em class="up">↑ 12% <span>vs. last month</span></em></div></article><article><span class="metric-icon purple">◒</span><div><small>Avg. decision time</small><strong>4.2h</strong><em class="down">↓ 0.8h <span>vs. last month</span></em></div></article><article><span class="metric-icon green">◎</span><div><small>Approval rate</small><strong>94.6%</strong><em class="up">↑ 2.4% <span>vs. last month</span></em></div></article></section>
+        <section class="content-card"><div class="tabs" role="tablist"><button class="tab active" data-filter="all">All <span id="allCount">28</span></button><button class="tab" data-filter="pending">Pending <span id="pendingCount">12</span></button><button class="tab" data-filter="approved">Approved</button><button class="tab" data-filter="rejected">Rejected</button></div><div class="toolbar"><div class="filter-group"><button class="filter-button" id="statusFilter">☷ Status <span>⌄</span></button><button class="filter-button" id="typeFilter">⌘ Request type <span>⌄</span></button><button class="filter-button" id="moreFilter">⚙ More filters</button></div><button class="filter-button" id="sortButton">↕ Newest first <span>⌄</span></button></div><div class="table-wrap"><table><thead><tr><th>REQUEST</th><th>REQUESTER</th><th>TYPE</th><th>SUBMITTED</th><th>STATUS</th><th></th></tr></thead><tbody id="requestRows"></tbody></table></div><footer class="table-footer"><span id="resultText">Showing 1–8 of 28 requests</span><div class="pagination"><button disabled>‹ Previous</button><button class="page active">1</button><button class="page">2</button><button class="page">3</button><button>Next ›</button></div></footer></section>
+      </main>
+    </div>
+    <dialog id="requestDialog"><form method="dialog" class="dialog-card"><div class="dialog-title"><div><p class="eyebrow">New approval request</p><h2>Submit a request</h2></div><button class="icon-button" value="cancel" aria-label="Close">×</button></div><label>Request title<input id="requestTitle" placeholder="e.g. Annual software renewal" required /></label><label>Request type<select id="requestType"><option>Purchase request</option><option>Access request</option><option>Contract review</option><option>Expense approval</option></select></label><label>Amount (optional)<input id="requestAmount" type="number" min="0" placeholder="0.00" /></label><label>Business justification<textarea id="requestJustification" placeholder="Why is this needed?"></textarea></label><div class="dialog-actions"><button value="cancel" class="secondary-button">Cancel</button><button id="submitRequest" value="default" class="primary-button">Submit request</button></div></form></dialog>
+    <dialog id="detailDialog"><div class="dialog-card detail-card" id="detailContent"></div></dialog>
+    <dialog id="searchDialog"><div class="dialog-card search-card"><div class="search-input"><span>⌕</span><input id="searchInput" placeholder="Search requests, people, or IDs…" autocomplete="off" /><kbd>ESC</kbd></div><div id="searchResults" class="search-results"></div></div></dialog>
+    <div id="toast" class="toast" role="status" aria-live="polite"></div>
+    <script type="module" src="src/app.js"></script>
+  </body>
+</html>
